@@ -1,0 +1,47 @@
+{
+  "name": "nutrition-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot for personalized nutrition planning with Google Gemini AI",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "test": "vitest",
+    "firebase:login": "firebase login",
+    "firebase:deploy": "firebase deploy --only firestore:rules",
+    "firebase:deploy:indexes": "firebase deploy --only firestore:indexes",
+    "firebase:deploy:all": "firebase deploy"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "nutrition",
+    "gemini",
+    "ai",
+    "grammy"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@grammyjs/conversations": "^1.2.0",
+    "@grammyjs/menu": "^1.2.2",
+    "dotenv": "^16.4.5",
+    "firebase-admin": "^13.6.0",
+    "grammy": "^1.30.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.15.0",
+    "firebase-tools": "^15.1.0",
+    "nodemon": "^3.1.7",
+    "prettier": "^3.4.2",
+    "vitest": "^2.1.8"
+  }
+}

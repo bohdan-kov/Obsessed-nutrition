@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Колекція bot_sessions - сесії Telegram бота
+    // Доступ тільки через Firebase Admin SDK (серверний доступ)
+    match /bot_sessions/{sessionId} {
+      // Блокуємо клієнтський доступ (для безпеки)
+      // Firebase Admin SDK має повний доступ незалежно від цих правил
+      allow read, write: if false;
+    }
+
+    // Колекція user_profiles - профілі користувачів (опціонально)
+    // Якщо в майбутньому додасте окреме зберігання профілів
+    match /user_profiles/{userId} {
+      // Тільки серверний доступ через Admin SDK
+      allow read, write: if false;
+    }
+
+    // Колекція menus - згенеровані меню (опціонально)
+    // Для історії меню користувачів
+    match /menus/{menuId} {
+      // Тільки серверний доступ
+      allow read, write: if false;
+    }
+
+    // Блокуємо доступ до всіх інших колекцій
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
